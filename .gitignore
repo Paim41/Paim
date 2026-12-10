@@ -1,0 +1,18 @@
+# Separate audited source and unpublished master assets from PAIM OS history.
+/upstream/
+/assets-original/
+/audit-artifacts/
+/.playwright-mcp/
+
+# Local builds and credentials.
+**/node_modules/
+**/.next/
+**/out/
+**/build/
+**/*.tsbuildinfo
+**/.env*
+!/app/.env.example
+
+# Local editor and logs.
+.DS_Store
+*.log
