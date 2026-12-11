@@ -1,6 +1,6 @@
 # PAIM OS application
 
-Phase 02 contains an independent Next.js App Router app with a Spatial Glass visual foundation, bilingual preview, appearance presets, and a short first-visit introduction. It has no owner workspace, authentication, database, orbital navigation, or published original assets.
+Phase 03 contains an independent Next.js App Router app with the Spatial Glass foundation, public project orbit, URL-backed Focus Mode, bilingual EN/MS interface, appearance presets, and a short first-visit introduction. It has no authentication, database, or cloud integration. Original Hermad masters remain outside the public app; only owner-authorized optimized derivatives are served.
 
 ## Local development
 
@@ -13,4 +13,4 @@ npm run dev -- --hostname 127.0.0.1
 
 Open `http://127.0.0.1:3000`. Run `npm run lint`, `npx tsc --noEmit`, and `npm run build` before proposing a later phase.
 
-Routes and public/private data separation for future phases are specified in [`../docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md). Design tokens and component decisions are in [`../docs/DESIGN_SYSTEM.md`](../docs/DESIGN_SYSTEM.md). Do not place private project metadata in this application until server authorization and database policies are implemented.
+Public routes are `/`, `/projects/paimland`, and `/projects/metropolis`. Project data and availability live in `src/dictionaries/projects.ts`; private project metadata must remain outside this public application. See [`../docs/phase-03/`](../docs/phase-03/) for implementation and QA, and [`../docs/DESIGN_SYSTEM.md`](../docs/DESIGN_SYSTEM.md) for visual tokens.

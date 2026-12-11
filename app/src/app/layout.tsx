@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PAIM OS | Spatial workspace preview",
-  description: "A preview of the PAIM OS personal digital headquarters.",
+  title: "PAIM OS | Digital headquarters",
+  description: "Explore the public PAIM OS project orbit.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

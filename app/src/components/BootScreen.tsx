@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { BrandLogo } from "./BrandLogo";
 import { ui, type Language } from "@/dictionaries/ui";
 
@@ -18,6 +19,7 @@ export function BootScreen({ language, active, exiting, onSkip }: { language: La
       <div className="boot-ambient" aria-hidden="true" />
       <div className="boot-content">
         <span className="boot-rule" aria-hidden="true" />
+        <Image className="boot-mascot" src="/brand/hermad-mascot-centered.webp" width={160} height={160} alt="" priority />
         <BrandLogo className="boot-brand" />
         <p>{copy.bootLine}</p>
       </div>
