@@ -1,3 +1,5 @@
+# HISTORICAL: PAIM OS architecture notes. Superseded by `docs/PAIM_MASTER_BLUEPRINT.md` on 2026-12-11.
+
 # PAIM OS architecture
 
 Approved foundation: **Option C**, an independent Next.js App Router application under `app/`. See `phase-00/07_FOUNDATION_DECISION.md`. No BymanOS code, manifest, lockfile, or assets were copied. Phase 04 implements the public orbit, Library, About, project focus routes, and search. Owner Workspace and database sections below remain future contracts.

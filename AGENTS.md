@@ -1,19 +1,9 @@
-# PAIM OS — Agent Instructions
+# PAIM agent instructions
 
-## Project identity
-PAIM OS is an English-only, responsive personal digital headquarters. Use Spatial Glass and Orbital Navigation. Preserve original project logos and original Hermad branding; Hermad is branding only. Initial projects: PaimLand, Hermad HQ, Homedroid, METROPOLIS. Keep private project records out of the public app.
+PAIM OS requirements, including Spatial Glass, Orbital Navigation, the project library, METROPOLIS, and owner workspace plans, are superseded by `docs/PAIM_MASTER_BLUEPRINT.md`. Historical phase documents remain for reference only.
 
-## Architecture
-Follow `docs/phase-00/07_FOUNDATION_DECISION.md` and the approved phase plan. Use lightweight web technologies; avoid unnecessary dependencies and real-time 3D. Strictly separate public and private data.
+PAIM is an English-only personal project hub for paim.my. The approved desktop V2 mockup is the visual source of truth. Use Silver Clay and Colourful Bento, the original PAIM emblem and human chibi mascot, and the original Hermad robot only on Hermad branding. Keep the independent lightweight Next.js app.
 
-## Working rules
-Inspect before editing. Work one approved phase at a time with small, targeted changes. Reuse suitable components only when justified. Avoid unrelated refactoring, invented requirements, invented test results, and paid services without approval.
+Public UI may show the approved project names, generic private access labels, and verified public URLs. Do not expose private infrastructure, credentials, or unapproved personal details. Do not invent resume facts or official project artwork. Mark missing art honestly.
 
-## Security
-Never expose credentials or private infrastructure metadata. Enforce server-side authorization and database policies. Do not weaken authentication or MFA. Never include private data in public fallback content.
-
-## Scope protection
-Do not modify the existing portfolio, other projects, DNS, or Lovable connection. Do not deploy to production without explicit approval.
-
-## Testing and reporting
-Run relevant checks after each approved implementation phase. Record actual commands and outcomes using PASS, FAIL, BLOCKED, or NOT TESTED accurately. Update `docs/DEVELOPMENT_LOG.md`. Stop at the approved phase boundary.
+Inspect before editing. Make targeted changes within the currently approved PAIM implementation phase. Run relevant checks and record actual PASS, FAIL, BLOCKED, or NOT TESTED results in `docs/DEVELOPMENT_LOG.md`. Preserve original master assets and historical docs. Do not modify the portfolio, other projects, DNS, Lovable, or upstream/bymanOS. Do not deploy or push without explicit approval. Stop after the initial PAIM implementation and owner review handover.

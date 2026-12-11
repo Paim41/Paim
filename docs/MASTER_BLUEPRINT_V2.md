@@ -1,3 +1,5 @@
+# HISTORICAL: Superseded by `docs/PAIM_MASTER_BLUEPRINT.md` on 2026-12-11. Do not implement PAIM OS requirements from this file.
+
 # PAIM OS V2.0 — Master Blueprint
 
 Status: confirmed product direction through Phase 04.1. The public Orbital Workspace is implemented locally; the secure Owner Workspace remains future work. Phase 04.1 owner approval changed the interface and future content requirement to English-only.

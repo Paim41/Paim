@@ -1,5 +1,22 @@
-import { WorkspaceShell } from "@/components/WorkspaceShell";
+import Image from "next/image";
+import Link from "next/link";
+
+function Brand() { return <Link className="brand" href="#home" aria-label="PAIM home"><Image src="/brand/paim-brand-logo.webp" alt="PAIM Studio" width={190} height={64} priority /></Link>; }
+function Mark() { return <span className="section-mark" aria-hidden="true"><i /><i /></span>; }
+function Lock() { return <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2" fill="currentColor"/><path d="M7 8V5a3 3 0 0 1 6 0v3" stroke="currentColor" strokeWidth="2"/><circle cx="10" cy="12" r="1" fill="white"/></svg>; }
 
 export default function Home() {
-  return <WorkspaceShell />;
+  return <div className="site-shell" id="home">
+    <header className="topbar"><Brand /><nav className="desktop-nav" aria-label="Main navigation"><a className="active" href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a></nav><details className="mobile-nav"><summary aria-label="Open navigation menu"><span /><span /><span /></summary><nav aria-label="Mobile navigation"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a></nav></details></header>
+    <main>
+      <section className="hero" aria-labelledby="hero-title"><div className="hero-copy"><h1 id="hero-title">One place for<br /><span>what I build.</span></h1><p>PAIM is my personal project hub — a space for my work, ideas, and creations, from public projects to private builds.</p><a className="clay-button primary-button" href="#projects">Explore Projects <span aria-hidden="true">→</span></a></div><div className="hero-art"><div className="hero-halo" /><Image className="hero-mascot" src="/brand/paim-mascot.webp" alt="PAIM's human chibi mascot in a black suit" width={510} height={680} priority /><div className="hero-accent a"/><div className="hero-accent b"/><div className="hero-accent c"/></div><div className="hero-wave wave-back" aria-hidden="true"/><div className="hero-wave wave-front" aria-hidden="true"/></section>
+      <section className="projects-section" id="projects" aria-labelledby="projects-title"><div className="section-heading"><Mark /><h2 id="projects-title">Featured Projects</h2><p>A selection of my projects, from public destinations to private spaces.</p></div><div className="project-grid">
+        <article className="project-card resume-card"><div className="card-copy"><span className="status public"><span aria-hidden="true">◎</span> Public</span><h3>Resume</h3><p>My professional profile, including education, skills, and experience.</p><Link className="clay-button light-button card-action" href="/resume">View Resume <span aria-hidden="true">↗</span></Link></div><div className="resume-illustration" aria-hidden="true"><div className="paper paper-back"/><div className="paper paper-front"><span className="avatar"/><i/><i/><i/><i/></div></div></article>
+        <article className="project-card land-card"><div className="card-copy"><span className="status public"><span aria-hidden="true">◎</span> Public</span><h3>PaimLand</h3><p>A creative and interactive portfolio world.</p><a className="clay-button light-button card-action" href="https://portfolio.paim.my" target="_blank" rel="noopener noreferrer">Visit PaimLand <span aria-hidden="true">↗</span></a></div><div className="art-reserved" aria-label="PaimLand artwork pending"><span>Artwork pending</span></div></article>
+        <article className="project-card private-card home-card"><div className="private-copy"><span className="status private"><Lock /> Private</span><h3>Homedroid</h3><p>Private access</p></div><div className="home-placeholder" role="img" aria-label="Temporary Homedroid icon placeholder"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M12 48 50 17l38 31v37H12V48Z" stroke="currentColor" strokeWidth="5" strokeLinejoin="round"/><path d="M39 85V60h22v25" stroke="currentColor" strokeWidth="5"/></svg><span>Icon pending</span></div></article>
+        <article className="project-card private-card hermad-card"><div className="private-copy"><span className="status private"><Lock /> Private</span><h3>Hermad HQ</h3><p>Private access</p></div><Image className="hermad-art" src="/brand/hermad-mascot-3d.webp" alt="Original Hermad chrome robot mascot" width={210} height={210} /></article>
+      </div></section>
+      <section className="about-section" id="about" aria-labelledby="about-title"><div className="about-heading"><Mark /><h2 id="about-title">About PAIM</h2></div><p>PAIM is my personal hub for work, ideas, and digital creations. It connects public projects and gives a glimpse of what I build privately.</p></section>
+    </main><footer className="footer"><strong>PAIM</strong><span>© {new Date().getFullYear()} paim.my · All rights reserved.</span></footer>
+  </div>;
 }

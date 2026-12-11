@@ -1,5 +1,7 @@
 # Foundation decision
 
+> Historical decision for the discontinued PAIM OS concept. The independent lightweight Next.js foundation remains in use; the active product scope is `docs/PAIM_MASTER_BLUEPRINT.md`.
+
 **Recommend Option C: an independent lightweight Next.js implementation inspired by BymanOS architecture, without copying its components.** This is an architectural decision for Phase 01, not an application initialization.
 
 Scores are estimates of *future suitability*, not benchmark results. Weighted score = sum(weight × score/5).

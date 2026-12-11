@@ -1,5 +1,15 @@
 # Development log
 
+## 2026-12-11 — Initial PAIM implementation
+
+Status: IMPLEMENTED LOCALLY, browser visual QA pending. Owner superseded PAIM OS with PAIM and approved Silver Clay × Colourful Bento based on desktop V2. Replaced orbit/workspace homepage with semantic single-page header, sculptural hero, human chibi mascot, asymmetric Featured Projects grid, About, and footer. Added provisional `/resume`. Removed active library, about, project-detail routes and obsolete boot, orbit, presets, command palette, translation dictionaries, and their components. No authentication, backend, deployment, DNS, portfolio, Lovable, upstream, or private subdomain change.
+
+Assets: preserved masters; added optimized PAIM emblem (31,096 B) and mascot (58,782 B) WebP derivatives and emblem favicon. Original Hermad robot appears only on Hermad HQ card. Homedroid icon, PaimLand artwork, mobile mockup, and verified resume content are missing and documented in `ASSET_INVENTORY.md`. The site shows honest placeholders or a provisional page.
+
+Checks: **PASS** `npm run lint`; **PASS** `npx tsc --noEmit` after build regenerated removed route types; **PASS** `npm run build` with static `/` and `/resume`; **PASS** local HTTP responses: `/`, `/resume`, PAIM emblem, and mascot returned 200, while obsolete `/library`, `/about`, `/projects/paimland` returned 404. **PASS** generated HTML links point to `#home`, `#projects`, `#about`, `/resume`, and verified portfolio URL; no PAIM OS or METROPOLIS text in homepage HTML. **BLOCKED** `npm audit --audit-level=moderate`: registry advisory endpoint DNS ENOTFOUND. **BLOCKED** browser visual QA and responsive viewport checks: browser service could not access the local sandbox server; local headless screenshot attempts produced no image. No screenshot or visual approval is claimed.
+
+Performance: generated homepage HTML 19,607 B. Referenced initial JS chunks total 192,144 B gzip and CSS 3,930 B gzip, measured from built files with .NET GZipStream. PAIM emblem 31,096 B, PAIM mascot 58,782 B, existing Hermad robot 13,830 B. These are file measurements, not cold network transfer. Lighthouse, LCP, CLS, INP, total transfer, and six viewport overflow checks: **NOT TESTED** due browser access blocker. See `AI_HANDOVER.md` for the exact next action.
+
 ## 2026-12-11 — Phase 00 foundation audit
 
 Status: COMPLETE as an audit, with measurements and test limitations documented. Initial workspace contained only three Hermad image assets. Git/Node/npm verified on Windows. Cloned `https://github.com/byma4n/bymanOS` to `upstream/bymanOS` at `56747fac5473fb0d3f10051f9142287a8837a931`. Read upstream instructions, license, manifests, architecture, and relevant source. Installed locked dependencies with scripts disabled. Lint, TypeScript, and production build passed. Production browser smoke covered five viewports, desktop deep link and mobile launch; URL synchronization failed. `npm audit` reported 2 critical, 6 high, 9 moderate package entries. Baseline resource sizes were sampled; Lighthouse, Core Web Vitals, CPU, and RAM attribution were not measured. See `phase-00/` reports.
