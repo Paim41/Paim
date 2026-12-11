@@ -1,10 +1,10 @@
 # PAIM OS architecture
 
-Approved foundation: **Option C**, an independent Next.js App Router application under `app/`. See `phase-00/07_FOUNDATION_DECISION.md`. No BymanOS code, manifest, lockfile, or assets were copied. Phase 01 contains only a Server Component development preview; the sections below are future contracts, not implemented features.
+Approved foundation: **Option C**, an independent Next.js App Router application under `app/`. See `phase-00/07_FOUNDATION_DECISION.md`. No BymanOS code, manifest, lockfile, or assets were copied. Phase 04 implements the public orbit, Library, About, project focus routes, and search. Owner Workspace and database sections below remain future contracts.
 
 ## Routing and rendering
 
-Use explicit public routes for the hub, project library, and project detail (`/projects/[slug]`). Reserve `/owner/...` for a later protected workspace; do not create owner pages before authentication, authorization, and RLS are designed and tested. Put locale in the route (`/en/...`, `/ms/...`) or use an equivalent explicit locale segment after its redirect/fallback behavior is specified. Keep translated content in EN/MS dictionaries and project translations, with no private records in client bundles.
+Current public routes are `/`, `/library`, `/about`, and validated `/projects/[slug]` values. Reserve `/owner/...` for a later protected workspace; do not create owner pages before authentication, authorization, and RLS are designed and tested. The current EN/MS preference is stored locally and updates the document language and client page title; static server metadata uses English fallback. A future route-based locale strategy requires a separately specified redirect and fallback contract. Keep translated content in EN/MS dictionaries and project translations, with no private records in client bundles.
 
 Each selected project needs a canonical URL. Navigate with Next.js `Link` or router actions so direct load, refresh, Back, and Forward render the same selected state. Focus Mode and mobile details should derive from route state rather than an isolated boolean. Avoid a catch-all that maps private IDs into public UI. Server Components are default; add Client Components only for pointer/keyboard interactions that need them.
 
@@ -16,6 +16,6 @@ Future source of truth may use `projects`, `project_translations`, `domains`, `p
 
 ## Code and assets
 
-Current code lives in `app/src/app/` with TypeScript, Tailwind, ESLint, and the `@/*` alias. Add `src/components/`, `src/data/`, `src/dictionaries/`, `src/lib/`, and `src/types/` only when a feature needs them. Do not prebuild empty abstractions. Original master assets stay under root `assets-original/`, outside the app and ignored by Git until usage permission is confirmed. A later approved copy to `app/public/brand/` must preserve their identity and meet performance budgets without changing masters.
+Current code lives in `app/src/app/` with TypeScript, Tailwind, ESLint, and the `@/*` alias. Add abstractions only when a feature needs them. Original master assets stay under root `assets-original/`, outside the app and ignored by Git. The owner authorized optimized Hermad derivatives in `app/public/brand/`; the masters remain unchanged.
 
 Targets from `MASTER_BLUEPRINT_V2.md`: Lighthouse ≥90, LCP ≤2.5s, field INP ≤200ms, CLS ≤0.1, initial compressed JS preferably ≤200KB, initial resources preferably ≤1MB, background ≤250KB, project icon ≤50KB, decorative boot delay ≤1.5s. Measure in production mode; none is presumed achieved.

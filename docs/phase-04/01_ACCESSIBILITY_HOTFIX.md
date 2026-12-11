@@ -1,0 +1,5 @@
+# Mobile Focus Sheet accessibility hotfix
+
+Phase 03 used a visually modal fixed panel on phones but left background controls in the keyboard order. Phase 04 moved the mobile presentation into a native `<dialog>` opened with `showModal()`, outside the workspace shell. It has a visible project title via `aria-labelledby`, a visible close button, a Tab/Shift+Tab cycle, Escape handling, and focus return to the selected orbit node. The workspace shell is explicitly inert while the mobile dialog is open. Desktop Focus Mode stays a nonmodal side panel.
+
+Verified on the 360×800 production browser before new Phase 04 features: dialog matched `:modal`, initial focus was inside, workspace `.inert` was true, four forward/backward Tab steps stayed on the close and launch controls, attempted programmatic focus of Settings remained inside the dialog, Escape returned to `/`, and focus returned to the PaimLand node. Direct URL `/projects/paimland` opened the modal on mobile. The implementation follows the [W3C WAI-ARIA modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
