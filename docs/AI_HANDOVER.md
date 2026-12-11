@@ -1,34 +1,45 @@
 # PAIM AI handover
 
-Prepared 2026-12-11 for sequential Antigravity refinement. Last active agent: Codex. Current branch and commit: resolve `git branch --show-current` and `git rev-parse HEAD` in this checkout; implementation began from clean checkpoint `74726c3`. The final local checkpoint hash is in Codex's final report. No concurrent agent is assumed.
+Prepared 2026-12-11 after sequential Antigravity visual refinement & QA (following Codex commit `a473f24` on branch `main`). No concurrent agent is active.
 
-## Completed
+## Completed in this handover
 
-- Active PAIM scope replaces PAIM OS in `AGENTS.md`, `PAIM_MASTER_BLUEPRINT.md`, and `DESIGN_SYSTEM.md`; older plans marked historical.
-- Rebuilt `/` with desktop V2 composition, original PAIM emblem and human mascot, CSS sculptural forms, responsive Bento layout, functional navigation and public links, private access cards, About, footer.
-- Added provisional `/resume` with no fabricated facts.
-- Removed obsolete active routes and PAIM OS components. Preserved original master assets and Git history.
-- Optimized original PAIM assets as WebP and favicon derivative.
+- Inspected initial rendered app in headless Chrome across 6 viewports (`1440×900`, `1366×768`, `768×1024`, `390×844`, `360×800`, `320×640`) and `/resume`, comparing directly against `assets-original/paim-desktop-v2.png`.
+- Refined `app/src/app/page.tsx`, `app/src/app/globals.css`, `app/src/app/resume/page.tsx`, and added `app/src/components/MobileNav.tsx`:
+  - Replaced stiff CSS rotated wave divs with smooth inline SVG sculptural waves and opaque pearl-silver gradients, eliminating the `768×1024` hero shadow bleed onto `Featured Projects` and ghosted mascot legs.
+  - Anchored the 3 sculpted white clay burst accents directly to the mascot container so they remain aligned across all desktop, tablet, and mobile viewports.
+  - Added header logo hairline divider, zero-transfer system UI sans typography, crisp inline SVG icons (globe, padlock, arrow, external box-arrow), refined 3-line Resume document relief, refined PaimLand reserved clay pedestal, neutral Homedroid architectural clay house placeholder, and improved Hermad robot framing.
+  - Unified `About PAIM` and `<footer>` inside `.bottom-capsule` matching desktop V2, and aligned `/resume` to use the same Silver Clay header and bottom capsule.
+  - Replaced `<details>` mobile menu with accessible `MobileNav` (closes on anchor click, `Escape` with focus return, and outside click).
+- Executed full QA and documented visual comparison, responsive results, accessibility, security audits, and performance in `docs/PAIM_VISUAL_QA.md`.
 
-## Modified files
+## Modified & added files
 
-`AGENTS.md`; `app/src/app/page.tsx`, `layout.tsx`, `globals.css`, `icon.png`; `app/src/app/resume/page.tsx`; `app/src/components/PublicState.tsx`; `app/public/brand/paim-brand-logo.webp`, `paim-mascot.webp`; `docs/PAIM_MASTER_BLUEPRINT.md`, `DESIGN_SYSTEM.md`, `ASSET_INVENTORY.md`, `DEVELOPMENT_LOG.md`, `AI_HANDOVER.md`, `MASTER_BLUEPRINT_V2.md`, `ARCHITECTURE.md`, `phase-00/07_FOUNDATION_DECISION.md`. Removed `app/src/app/about/`, `library/`, `projects/`, old workspace components, and `app/src/dictionaries/`.
+- `app/src/components/MobileNav.tsx` (new)
+- `app/src/app/page.tsx`, `app/src/app/globals.css`, `app/src/app/resume/page.tsx`
+- `docs/ASSET_INVENTORY.md`, `docs/DESIGN_SYSTEM.md`, `docs/DEVELOPMENT_LOG.md`, `docs/AI_HANDOVER.md`, `docs/PAIM_VISUAL_QA.md` (new)
+- `audit-artifacts/paim-refinement/initial/*` and `audit-artifacts/paim-refinement/final/*` (gitignored local visual evidence)
 
-## Missing assets and content
+## Missing assets & content (still awaited from owner)
 
-- Homedroid approved icon: neutral labeled placeholder. Suggested transparent 512×512 `app/public/brand/homedroid-icon.webp`.
-- PaimLand approved illustration: reserved labeled area. Suggested transparent ~700×700 `app/public/projects/paimland-art.webp`. Do not invent an official logo.
-- Approved mobile mockup: not found; mobile layout derived from desktop V2.
-- Verified resume content: not found; `/resume` remains provisional.
+- `Homedroid-Custom-Icon.png` -> `app/public/brand/homedroid-icon.webp` (512×512 transparent)
+- Approved PaimLand illustration -> `app/public/projects/paimland-art.webp` (~700×700 transparent)
+- `assets-original/paim-mobile-v1.png` (if bespoke mobile mockup desired)
+- Verified owner resume content/PDF for `/resume`
 
-## Known issues and tests
+## Test & measurement summary
 
-Visual fidelity is approximate where artwork is absent. CSS sculptural waves, document relief, typography, and clay depth need actual browser screenshot comparison before owner review. Browser service could not access local sandbox server; local headless screenshot attempts produced no image. Desktop/mobile screenshots are **not available**. `npm audit` was **BLOCKED** by registry DNS failure. Lighthouse, LCP, CLS, INP, total transfer, and responsive overflow checks are **NOT TESTED**. `npm run lint`, `npx tsc --noEmit`, `npm run build`, and local HTTP route/asset checks **PASS**. Built initial JS is 192,144 B gzip and CSS 3,930 B gzip from referenced files; this is not a network transfer measurement.
+- **PASS**: `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm audit --audit-level=moderate` (0 vulnerabilities), `npm audit --omit=dev --audit-level=moderate` (0 vulnerabilities).
+- **PASS**: All 6 responsive viewports + `/resume` (`0` horizontal overflow, `0` console/page/network errors), mobile nav keyboard & click behavior, reduced motion, locked private card behavior, public link destinations, obsolete route 404s.
+- **Measured performance (local `next start`, 1440×900)**: Built JS gzip `193,114 B`, CSS gzip `4,887 B`; cold transfer `270,871 B` (`156,854 B` encoded JS), warm transfer `42,122 B` (`0 B` JS), local FCP `188 ms`, LCP `204 ms`, CLS `0`.
+- **NOT MEASURED**: Lighthouse Performance and Accessibility scores (Lighthouse CLI not installed locally).
 
 ## Local preview
 
-From `app/`: `npm install` if needed, then `npm run dev`; open `http://localhost:3000`. For production preview run `npm run build` then `npm run start`. Do not deploy.
+From `app/`:
+1. `npm run build && npm run start` (production preview on `http://localhost:3000`) or `npm run dev` (development).
+2. Do not push or deploy without explicit owner approval.
 
 ## Exact recommended next action
 
-In a browser that can reach the local preview, capture and inspect 1440×900, 1366×768, 768×1024, 390×844, 360×800, and 320px screenshots. Compare against `assets-original/paim-desktop-v2.png`, fix overflow and composition, click every live control, and measure Lighthouse and network transfer. Then request approved project art and resume content for the next owner-approved refinement. Do not add features or deploy.
+Await owner visual review of `audit-artifacts/paim-refinement/final/` screenshots (or live `http://localhost:3000`) and owner delivery of approved PaimLand artwork, Homedroid icon, and verified resume copy/PDF before any further UI edits or deployment.
