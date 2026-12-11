@@ -1,14 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { BrandLogo } from "./BrandLogo";
-import { ui, type Language } from "@/dictionaries/ui";
+import { ui } from "@/dictionaries/ui";
 
 export function PublicState({ kind, retry }: { kind: "loading" | "error" | "not-found"; retry?: () => void }) {
-  const [language, setLanguage] = useState<Language>("en");
-  useEffect(() => { queueMicrotask(() => { try { const next = localStorage.getItem("paim-os-language") === "ms" ? "ms" : "en"; setLanguage(next); document.documentElement.lang = next; } catch { /* English fallback. */ } }); }, []);
-  const copy = ui[language];
+  const copy = ui;
   return <main className="state-main"><BrandLogo /><section className="glass-panel state-panel" role={kind === "loading" ? "status" : undefined}>
     <span className="canvas-index">PAIM OS</span>
     <h1>{kind === "loading" ? copy.loadingStatus : kind === "error" ? copy.errorTitle : copy.pageNotFound}</h1>

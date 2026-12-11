@@ -1,7 +1,7 @@
 # PAIM OS — Agent Instructions
 
 ## Project identity
-PAIM OS is a bilingual, responsive personal digital headquarters. Use Spatial Glass and Orbital Navigation. Preserve original project logos and original Hermad branding; Hermad is branding only. Initial projects: PaimLand, Hermad HQ, Homedroid, METROPOLIS.
+PAIM OS is an English-only, responsive personal digital headquarters. Use Spatial Glass and Orbital Navigation. Preserve original project logos and original Hermad branding; Hermad is branding only. Initial projects: PaimLand, Hermad HQ, Homedroid, METROPOLIS. Keep private project records out of the public app.
 
 ## Architecture
 Follow `docs/phase-00/07_FOUNDATION_DECISION.md` and the approved phase plan. Use lightweight web technologies; avoid unnecessary dependencies and real-time 3D. Strictly separate public and private data.

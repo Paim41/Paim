@@ -13,3 +13,5 @@ Checked 2026-12-11 in root `assets-original/`. All three originals remain unchan
 Phase 03 derivatives: `app/public/brand/hermad-app-icon.webp` (160×146, 5,532 B), `hermad-mascot-centered.webp` (320×320, 16,768 B), `hermad-mascot-3d.webp` (240×240, 13,830 B), and `app/src/app/icon.png` (64×58, 5,402 B). Pillow Lanczos proportional resize and WebP compression preserved transparency, design, colours, and proportions; no crop, recolour, generation, or redesign. Master SHA-256 values respectively: `98f30af1bfb3a6bcdccc8d4cf5cfe79c9e8a8b01256e290d0a39a22d7fcc9fac`, `33a4632bf7fdb77af39bfc050ccbe21a7fa91ef45b7966b5360a568e5fb7cb2a`, `a25add53243740ad147f347e387e0bce7d33f0b93fc544a0eb5769ad42ba6937`.
 
 Missing: original PaimLand logo, approved Homedroid icon, PAIM OS wordmark, official METROPOLIS logo. Public UI uses text marks for projects without approved art.
+
+Phase 04.1 verification: authorized Hermad masters retained their recorded SHA-256 values and proportions. No new master or generated mascot was introduced. Missing project marks remain temporary text marks pending owner-provided assets.

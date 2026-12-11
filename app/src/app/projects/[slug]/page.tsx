@@ -7,7 +7,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = publicProjects.find((item) => item.slug === slug);
   if (!project) return {};
-  return { title: `${project.name} | PAIM OS`, description: project.text.en.description };
+  return { title: `${project.name} | PAIM OS`, description: project.description };
 }
 
 export function generateStaticParams() {

@@ -1,6 +1,6 @@
 # PAIM OS application
 
-Phase 04 contains an independent Next.js App Router app with the Spatial Glass foundation, public project orbit, URL-backed Focus Mode, Project Library, About page, local Command Palette, bilingual EN/MS interface, appearance presets, and a short first-visit introduction. It has no authentication, database, or cloud integration. Original Hermad masters remain outside the public app; only owner-authorized optimized derivatives are served.
+Phase 04.1 contains an independent Next.js App Router app with the refined Spatial Glass foundation, public project orbit, URL-backed Focus Mode, Project Library, About page, local Command Palette, English-only interface, appearance presets, and a short first-visit introduction. It has no authentication, database, or cloud integration. Original Hermad masters remain outside the public app; only owner-authorized optimized derivatives are served.
 
 ## Local development
 

@@ -3,16 +3,16 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { BrandLogo } from "./BrandLogo";
-import { ui, type Language } from "@/dictionaries/ui";
+import { ui } from "@/dictionaries/ui";
 
-export function BootScreen({ language, active, exiting, onSkip }: { language: Language; active: boolean; exiting: boolean; onSkip: () => void }) {
+export function BootScreen({ active, exiting, onSkip }: { active: boolean; exiting: boolean; onSkip: () => void }) {
   const skipRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (active) skipRef.current?.focus();
   }, [active]);
 
-  const copy = ui[language];
+  const copy = ui;
 
   return (
     <div className={`boot-screen${exiting ? " is-exiting" : ""}`} role="dialog" aria-modal="true" aria-label={copy.bootLabel}>

@@ -4,26 +4,25 @@ import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type Ref } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type Ref } from "react";
 import { BootScreen } from "./BootScreen";
 import { BrandLogo } from "./BrandLogo";
 import { GlassPanel } from "./GlassPanel";
 import { SpatialBackground } from "./SpatialBackground";
 import { ProjectLibrary } from "./ProjectLibrary";
 import { AboutWorkspace } from "./AboutWorkspace";
-import { ui, type Appearance, type Language } from "@/dictionaries/ui";
+import { ui, type Appearance } from "@/dictionaries/ui";
 import { publicProjects } from "@/dictionaries/projects";
 import type { PublicProject } from "@/dictionaries/projects";
 
-const languageKey = "paim-os-language";
 const appearanceKey = "paim-os-appearance";
 const bootKey = "paim-os-boot-seen";
 const appearances: Appearance[] = ["full", "balanced", "eco"];
 let pendingFocusSlug: string | null = null;
 const CommandPalette = dynamic(() => import("./CommandPalette").then((module) => module.CommandPalette), { ssr: false });
 
-function FocusContent({ project, copy, language, close, closeButton, mobile = false }: { project: PublicProject; copy: typeof ui[Language]; language: Language; close: () => void; closeButton?: Ref<HTMLButtonElement>; mobile?: boolean }) {
-  return <><div className="focus-top"><span className="canvas-index">02 / {copy.focusMode}</span><button ref={closeButton} type="button" className="settings-close" onClick={close} aria-label={copy.closeFocus}>×</button></div><span className="focus-status">{project.kind === "live" ? copy.live : copy.concept}</span><h2 id={mobile ? "mobile-focus-title" : undefined}>{project.name}</h2><p>{project.text[language].description}</p>{project.url ? <a className="portfolio-link" href={project.url}>{copy.launch}<span aria-hidden="true">↗</span></a> : <p className="unavailable">{copy.unavailable}</p>}</>;
+function FocusContent({ project, copy, close, closeButton, mobile = false }: { project: PublicProject; copy: typeof ui; close: () => void; closeButton?: Ref<HTMLButtonElement>; mobile?: boolean }) {
+  return <><div className="focus-top"><span className="canvas-index">{copy.focusMode}</span><button ref={closeButton} type="button" className="settings-close" onClick={close} aria-label={copy.closeFocus}>×</button></div><span className="focus-status">{project.kind === "live" ? copy.live : copy.concept}</span><h2 id={mobile ? "mobile-focus-title" : undefined}>{project.name}</h2><p>{project.description}</p>{project.url ? <a className="portfolio-link" href={project.url}>{copy.launch}<span aria-hidden="true">↗</span></a> : <p className="unavailable">{copy.unavailable}</p>}</>;
 }
 
 function readPreference(key: string) {
@@ -56,7 +55,6 @@ export function WorkspaceShell() {
   const mobileCloseRef = useRef<HTMLButtonElement>(null);
   const mobileDialogRef = useRef<HTMLDialogElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
-  const [language, setLanguage] = useState<Language>("en");
   const [appearance, setAppearance] = useState<Appearance>("balanced");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [bootPhase, setBootPhase] = useState<"idle" | "visible" | "exiting">("idle");
@@ -64,20 +62,17 @@ export function WorkspaceShell() {
   const exitTimer = useRef<number | undefined>(undefined);
   const finishTimer = useRef<number | undefined>(undefined);
   const bootVisible = bootPhase !== "idle";
-  const copy = ui[language];
+  const copy = ui;
 
   useEffect(() => {
     let cancelled = false;
     queueMicrotask(() => {
       if (cancelled) return;
-      const savedLanguage = readPreference(languageKey);
       const savedAppearance = readPreference(appearanceKey);
-      const nextLanguage: Language = savedLanguage === "ms" ? "ms" : "en";
       const nextAppearance: Appearance = appearances.includes(savedAppearance as Appearance)
         ? (savedAppearance as Appearance)
         : "balanced";
 
-      setLanguage(nextLanguage);
       setAppearance(nextAppearance);
       setBootInitialized(true);
 
@@ -103,9 +98,8 @@ export function WorkspaceShell() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = language;
     document.documentElement.dataset.appearance = appearance;
-  }, [language, appearance]);
+  }, [appearance]);
   useEffect(() => {
     document.title = view === "about" ? copy.about : `${selected?.name ?? (view === "library" ? copy.library : copy.universe)} | PAIM OS`;
   }, [selected, view, copy]);
@@ -173,11 +167,6 @@ export function WorkspaceShell() {
     return () => window.removeEventListener("keydown", onShortcut);
   }, [paletteOpen]);
 
-  function chooseLanguage(next: Language) {
-    setLanguage(next);
-    savePreference(languageKey, next);
-  }
-
   function chooseAppearance(next: Appearance) {
     setAppearance(next);
     savePreference(appearanceKey, next);
@@ -206,11 +195,7 @@ export function WorkspaceShell() {
         <header className="site-header">
           <BrandLogo />
           <div className="header-controls">
-            <div className="language-switch" role="group" aria-label={copy.language}>
-              <button type="button" lang="en" aria-pressed={language === "en"} onClick={() => chooseLanguage("en")}>EN</button>
-              <button type="button" lang="ms" aria-pressed={language === "ms"} onClick={() => chooseLanguage("ms")}>MS</button>
-            </div>
-            <button ref={searchRef} type="button" className="search-toggle" onClick={openPalette} aria-label={copy.search} aria-haspopup="dialog"><span className="control-label">{copy.search}</span><span className="mobile-control-icon" aria-hidden="true">⌕</span><kbd>{copy.searchShortcut}</kbd></button>
+            <button ref={searchRef} type="button" className="search-toggle" onClick={openPalette} aria-label={copy.search} aria-haspopup="dialog"><span className="control-label">{copy.search}</span><svg className="mobile-control-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.2 4.2"/></svg><kbd>{copy.searchShortcut}</kbd></button>
             <button
               type="button"
               className="settings-toggle"
@@ -253,15 +238,14 @@ export function WorkspaceShell() {
           </section>
         )}
 
-        {view === "library" ? <ProjectLibrary language={language} /> : view === "about" ? <AboutWorkspace language={language} /> : <main className="orbital-main">
+        {view === "library" ? <ProjectLibrary /> : view === "about" ? <AboutWorkspace /> : <main className="orbital-main">
           <div className="orbital-intro">
-            <span className="preview-label">PAIM OS / 04</span>
             <h1>{copy.welcome}</h1>
             <p>{copy.introduction}</p>
           </div>
           <GlassPanel className="orbit-panel">
             <div className="orbit-heading">
-              <div><span className="canvas-index">01 / {copy.orbitLabel}</span><h2>{copy.orbitLabel}</h2><p>{copy.orbitHint}</p></div>
+              <div><h2 className="sr-only">{copy.orbitLabel}</h2><p>{copy.orbitHint}</p></div>
               <button className="view-toggle" type="button" aria-pressed={listView} onClick={() => setListView((current) => !current)}>{listView ? copy.orbitView : copy.listView}</button>
             </div>
             <div className={`orbit-stage${listView ? " is-list" : ""}`}>
@@ -275,23 +259,22 @@ export function WorkspaceShell() {
               <div className="orbit-hub"><Image src="/brand/hermad-app-icon.webp" width={64} height={58} alt=""/><strong>PAIM OS</strong><span>{copy.hub}</span></div>
               {publicProjects.map((project, index) => {
                 const angle = Math.PI + index * Math.PI * 2 / publicProjects.length;
-                const position = { left: `${50 + Math.cos(angle) * 31}%`, top: `${50 + Math.sin(angle) * 31}%` };
+                const position = { "--orbit-x": `${50 + Math.cos(angle) * 31}%`, "--orbit-y": `${50 + Math.sin(angle) * 31}%` } as CSSProperties;
                 return <button key={project.slug} ref={(element) => { nodeRefs.current[project.slug] = element; }} type="button" className="orbit-node" style={position} aria-pressed={selected?.slug === project.slug} aria-label={`${project.name}, ${project.kind === "live" ? copy.live : copy.concept}`} onClick={() => router.push(`/projects/${project.slug}`)}><span className="node-mark" aria-hidden="true">{project.name.slice(0, 1)}</span><span className="node-name">{project.name}</span><span className="node-status">{project.kind === "live" ? copy.live : copy.concept}</span></button>;
               })}
             </div>
           </GlassPanel>
           <aside className="orbit-sidebar">
-            {selected ? <GlassPanel className="focus-panel"><FocusContent project={selected} copy={copy} language={language} close={() => router.push("/")} closeButton={closeRef} /></GlassPanel> : <GlassPanel className="focus-placeholder"><span className="canvas-index">02 / {copy.focusMode}</span><p>{copy.orbitHint}</p></GlassPanel>}
-            <GlassPanel className="about-panel"><div><span className="canvas-index">03 / {copy.about}</span><p>{copy.aboutText}</p></div><Image src="/brand/hermad-mascot-3d.webp" width={100} height={100} alt="Hermad mascot"/></GlassPanel>
+            {selected ? <GlassPanel className="focus-panel"><FocusContent project={selected} copy={copy} close={() => router.push("/")} closeButton={closeRef} /></GlassPanel> : <GlassPanel className="focus-placeholder"><span className="canvas-index">{copy.focusMode}</span><p>{copy.orbitHint}</p></GlassPanel>}
+            <GlassPanel className="about-panel"><div><span className="canvas-index">{copy.about}</span><p>{copy.aboutText}</p></div><Image src="/brand/hermad-mascot-3d.webp" width={100} height={100} alt="Hermad mascot"/></GlassPanel>
           </aside>
         </main>}
       </div>
       <dialog ref={mobileDialogRef} className="focus-dialog glass-panel" aria-labelledby="mobile-focus-title" onKeyDown={trapMobileFocus} onCancel={(event) => { event.preventDefault(); router.push("/"); }}>
-        {selected && <FocusContent project={selected} copy={copy} language={language} close={() => router.push("/")} closeButton={mobileCloseRef} mobile />}
+        {selected && <FocusContent project={selected} copy={copy} close={() => router.push("/")} closeButton={mobileCloseRef} mobile />}
       </dialog>
-      {paletteOpen && <CommandPalette language={language} onClose={closePalette} />}
+      {paletteOpen && <CommandPalette onClose={closePalette} />}
       <BootScreen
-        language={language}
         active={bootVisible}
         exiting={bootPhase === "exiting"}
         onSkip={() => {

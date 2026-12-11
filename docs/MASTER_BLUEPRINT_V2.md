@@ -1,10 +1,10 @@
 # PAIM OS V2.0 — Master Blueprint
 
-Status: confirmed product direction; Phase 00 audit, Phase 01 initialization, and Phase 02 Spatial Glass foundation complete. Phase 02 implements a visual preview, not Orbital Navigation or owner features. This document preserves future requirements; it does not claim the full product is implemented.
+Status: confirmed product direction through Phase 04.1. The public Orbital Workspace is implemented locally; the secure Owner Workspace remains future work. Phase 04.1 owner approval changed the interface and future content requirement to English-only.
 
 ## Identity and scope
 
-PAIM OS is a bilingual (English/Bahasa Melayu), responsive personal digital headquarters and project manager for `paim.my`. Visual identity: Spatial Glass. Main navigation: Orbital Navigation. Project icons: original logos. Startup: cinematic boot. Hermad mascot: branding only, retaining its original design and colours. Motion: adaptive. Public Mode and a secure Owner Workspace are required. Target stack/deployment: lightweight Next.js on Vercel Hobby, proposed Supabase Free, GitHub Free, existing Exabytes DNS, Windows development with Codex. Target *additional* monthly operating cost: RM0, subject to free-tier eligibility and limits. Existing domain renewal and Codex subscription are outside that target.
+PAIM OS is a English-only, responsive personal digital headquarters and project manager for `paim.my`. Visual identity: Spatial Glass. Main navigation: Orbital Navigation. Project icons: original logos. Startup: cinematic boot. Hermad mascot: branding only, retaining its original design and colours. Motion: adaptive. Public Mode and a secure Owner Workspace are required. Target stack/deployment: lightweight Next.js on Vercel Hobby, proposed Supabase Free, GitHub Free, existing Exabytes DNS, Windows development with Codex. Target *additional* monthly operating cost: RM0, subject to free-tier eligibility and limits. Existing domain renewal and Codex subscription are outside that target.
 
 Only four initial projects belong in registry, seed data, navigation, and plans:
 
@@ -19,13 +19,13 @@ HUTANG. and bual. are excluded. Do not invent URLs, deployment states, repositor
 
 ## Public experience
 
-Central hub with stable, accessible project nodes around it; Spatial Glass information panels; selected-project Focus Mode; original logos; desktop floating information panels; mobile bottom sheets or full-screen details; accessible project grid/list fallback; keyboard navigation; EN/MS dictionaries; adaptive animation and reduced-motion support. Public workspace includes orbit overview, Project Library/details, command palette, Focus Mode, language settings, About, boot, and public project launching. It is a lightweight spatial universe, not a macOS clone. No real-time 3D, video wallpaper, continuous background polling, or external project preloading.
+Central hub with stable, accessible project nodes around it; Spatial Glass information panels; selected-project Focus Mode; original logos; desktop floating information panels; mobile bottom sheets or full-screen details; accessible project grid/list fallback; keyboard navigation; English-only content; adaptive animation and reduced-motion support. Public workspace includes orbit overview, Project Library/details, command palette, Focus Mode, appearance settings, About, boot, and public project launching. It is a lightweight spatial universe, not a macOS clone. No real-time 3D, video wallpaper, continuous background polling, or external project preloading.
 
 The cinematic boot must use original Hermad branding, introduce PAIM OS and the orbital workspace, be skippable, avoid unnecessary refresh replay, respect reduced motion, avoid autoplay audio and fake diagnostics, and add at most 1.5 seconds of decorative delay. Hermad belongs only in branding, boot, favicon, and About; no chatbot, animated companion, or floating assistant.
 
 ## Owner experience and data
 
-Future Owner Workspace: secure sign-in, dashboard, Project Manager, Domain Manager, publication/visibility and archiving controls, domain verification references, audit logs, settings. The Domain Manager starts as a registry of projects and domain references; it does **not** change live DNS. Proposed entities: `projects`, `project_translations`, `domains`, `project_media`, `audit_logs`, `owner_settings`, and Supabase `auth.users`. Fields/capabilities include public/private visibility, published/unpublished state, development lifecycle, bilingual descriptions, orbital order, featured status, domain references, and soft deletion.
+Future Owner Workspace: secure sign-in, dashboard, Project Manager, Domain Manager, publication/visibility and archiving controls, domain verification references, audit logs, settings. The Domain Manager starts as a registry of projects and domain references; it does **not** change live DNS. Proposed entities: `projects`, `domains`, `project_media`, `audit_logs`, `owner_settings`, and Supabase `auth.users`. Fields/capabilities include public/private visibility, published/unpublished state, development lifecycle, English descriptions, orbital order, featured status, domain references, and soft deletion.
 
 Future security: disable public registration; single authorized owner; server-side authorization and validation; Supabase RLS; TOTP MFA with AAL2 enforced for private data; protected owner routes; rate limits for authentication; secret isolation; no shared caching of private pages; public-safe fallback only. Public responses and client bundles must contain **no private project metadata**. Hiding private content visually is insufficient. No Supabase project, account, migration, or policy exists from Phase 00.
 
@@ -37,4 +37,4 @@ Future targets: Lighthouse Performance ≥90; LCP ≤2.5s; field INP ≤200ms; C
 
 ## Boundaries and foundation
 
-Phase 00 was audit and architectural decision only. `phase-00/07_FOUNDATION_DECISION.md` selected Option C: independent lightweight Next.js implementation informed by upstream patterns without component copying. Phase 01 initialized `app/`; Phase 02 approved and built the Spatial Glass visual foundation with temporary text branding. Phase 03 Orbital Navigation remains proposed and requires owner approval. Stop at each approved phase boundary. No portfolio, upstream source, DNS, deployment, or Lovable changes were made in Phase 02.
+Phase 00 selected Option C: independent lightweight Next.js implementation informed by upstream patterns without component copying. Phases 01–04 established the app, Spatial Glass foundation, Orbital Navigation, and public workspace. Phase 04.1 refined the public UI and changed it to English-only. Stop at each approved phase boundary; Phase 05 requires owner approval. No portfolio, upstream source, DNS, deployment, or Lovable changes were made through Phase 04.1.

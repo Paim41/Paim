@@ -1,0 +1,5 @@
+# Phase 04.1 — premium visual refinement
+
+The approved Spatial Glass design keeps the original Hermad branding and project identities. The homepage now gives the orbital workspace more space, uses compact floating navigation, and removes repeated phase labels. On narrow screens, the project nodes form a two-column grid under the central hub. The Library is a single project ledger, the About page is less card-heavy, and the Command Palette groups navigation, projects, and launch actions. Boot ambience remains CSS based; Full, Balanced, and Eco presets remain.
+
+Final visual inspection covered desktop 1440×900, tablet 768×1024, mobile 360×800, and narrow mobile 320×640. No horizontal overflow was observed. The 320px navigation fits on one line after the final adjustment. The final desktop command palette fits without an internal scrollbar. Screenshots are in `audit-artifacts/phase-04.1/`; this directory is local and Git ignored. Approved original project logos are still unavailable, so temporary letter marks remain.
