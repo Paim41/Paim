@@ -230,15 +230,15 @@ img {
 .primary-button {
   min-height: 54px;
   padding: 11px 28px;
-  background: linear-gradient(180deg, #9fa5b9 0%, #636981 100%);
+  background: linear-gradient(180deg, #6b7189 0%, #494f66 100%);
   border-color: rgba(255, 255, 255, 0.76);
   color: #ffffff;
   font-size: 1.17rem;
   text-shadow: 0 1px 1px rgba(42, 46, 66, 0.45);
   box-shadow:
     0 8px 18px -2px rgba(84, 90, 120, 0.42),
-    inset 0 2px 3px rgba(255, 255, 255, 0.55),
-    inset 0 -3px 5px rgba(52, 56, 78, 0.38);
+    inset 0 2px 3px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 5px rgba(36, 40, 58, 0.38);
 }
 
 .primary-button:hover {
@@ -375,6 +375,7 @@ img {
   max-width: 650px;
 }
 
+.github-card h2,
 .github-card h3 {
   margin: 0 0 8px;
   color: var(--ink);
@@ -482,6 +483,7 @@ img {
   color: #2b2c36;
 }
 
+.card-copy h2,
 .card-copy h3 {
   margin: 18px 0 8px;
   font-size: clamp(1.95rem, 2.8vw, 2.65rem);
@@ -558,6 +560,7 @@ img {
   max-width: 58%;
 }
 
+.private-copy h2,
 .private-copy h3 {
   margin: 10px 0 4px;
   font-size: clamp(1.42rem, 1.9vw, 1.85rem);
@@ -624,8 +627,6 @@ img {
 }
 .projects-page .project-grid { grid-template-rows: 200px 200px; }
 .projects-page .project-card { border-radius: 34px; }
-.projects-page .resume-illustration { width: 43%; }
-.projects-page .land-art { width: 40%; }
 .projects-page .home-art { width: 140px; }
 .projects-page .hermad-art { width: 165px; }
 
@@ -653,7 +654,32 @@ img {
 .resume-pages figcaption { margin: 0 0 9px; color: #474b5e; font-size: .9rem; font-weight: 600; }
 .resume-page-scroll { overflow-x: auto; border: 1px solid #d7d9e4; }
 .resume-page-scroll img { display: block; width: 100%; height: auto; }
-.resume-unavailable { margin: 20px 3%; padding: 24px; background: #f9f9fe; border-radius: 22px; color: #3b4052; }
+.resume-unavailable {
+  max-width: 760px;
+  margin: 12px 0 0;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  border-radius: 32px;
+  background: linear-gradient(160deg, #fafbfe 0%, #e7eaf5 100%);
+  box-shadow:
+    0 16px 32px -6px rgba(110, 116, 148, 0.24),
+    inset 0 2px 4px #ffffff;
+}
+.resume-unavailable h1 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+.resume-unavailable p {
+  max-width: 54ch;
+  margin: 0;
+  color: #383c50;
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
 
 .state-main {
   min-height: 100vh;
@@ -797,6 +823,7 @@ img {
     margin: -4px 0 0;
   }
 
+  .github-card h2,
   .github-card h3 { font-size: 1.7rem; }
   .github-card p { font-size: 0.92rem; }
 
@@ -1004,6 +1031,7 @@ img {
     min-height: 240px;
   }
 
+  .card-copy h2,
   .card-copy h3 {
     margin: 14px 0 8px;
     font-size: 2.05rem;
@@ -1067,7 +1095,7 @@ img {
   }
 
   .card-copy {
-    max-width: 58%;
+    max-width: 56%;
   }
 
   .resume-illustration {
@@ -1076,7 +1104,7 @@ img {
   }
 
   .land-art {
-    width: 37%;
+    width: 36%;
     right: 4%;
   }
 
@@ -1084,6 +1112,7 @@ img {
     max-width: 62%;
   }
 
+  .private-copy h2,
   .private-copy h3 {
     font-size: 1.45rem;
   }
@@ -1144,9 +1173,10 @@ img {
   }
 
   .card-copy {
-    max-width: 61%;
+    max-width: 57%;
   }
 
+  .card-copy h2,
   .card-copy h3 {
     font-size: 1.85rem;
   }
@@ -1167,7 +1197,7 @@ img {
   }
 
   .land-art {
-    width: 34%;
+    width: 33%;
     right: 4%;
   }
 
@@ -1175,6 +1205,7 @@ img {
     width: 92px;
   }
 
+  .private-copy h2,
   .private-copy h3 {
     font-size: 1.35rem;
   }
