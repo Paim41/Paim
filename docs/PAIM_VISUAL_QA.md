@@ -1,5 +1,25 @@
 # PAIM Visual QA Report
 
+## 2026-12-12 — Final Visual Recovery V2.0 (current)
+
+The sections dated 2026-12-11 below are historical for the superseded single-page build. Current pages are `/`, `/projects`, `/about`, and `/resume`.
+
+### Rendered visual review
+
+PASS: inspected Playwright full-page captures at desktop 1440×900 and mobile 390×844 for all four routes, plus Home at tablet 768×1024 and narrow 320×800. The desktop Home retains the sculptural background, original mascot/emblem, pastel asymmetric Bento grid, and clay surfaces. Projects and About share the same material and type system; the footer contains only copyright. The supplied PaimLand and Homedroid icons replace earlier placeholders. Artwork sits inside cards with separate sizes and breathing room. The mascot base fade was narrowed after inspection.
+
+PASS: Home tested at 1440×900, 1366×768, 1024×768, 768×1024, 390×844, 360×800, and 320×800: no horizontal overflow, four cards, no broken images, and sticky header top 12–14px after scrolling 600px. Projects, About, and Resume also showed no overflow or broken images at 1440×900, 1024×768, 768×1024, 390×844, 360×800, and 320×800. These automated checks do not substitute for owner aesthetic approval.
+
+PASS: mobile menu opened, navigated to Projects, closed, and showed correct route state; browser Back restored Home. Direct URL navigation to all four routes and their page titles worked. Home project links were `/resume` and verified `https://portfolio.paim.my`; the two private cards had zero links/buttons. The local PDF returned HTTP 200, `application/pdf`, 524,442 B; Open and Download actions reference it, and both page images rendered. The resume image viewport can scroll horizontally on narrow mobile for readable text.
+
+PASS: `npm run lint`, `npx tsc --noEmit`, `npm run build`; all four routes were statically generated. BLOCKED: `npm audit --audit-level=moderate` and `npm audit --omit=dev --audit-level=moderate` because registry DNS returned `ENOTFOUND`. NOT MEASURED: Lighthouse scores and current CLS. A local production browser Home sample measured 153,347 B encoded JS, 404,202 B transferred, 27 requests, and 420 ms LCP; warm navigations to other routes are not comparable cold-load measurements.
+
+The prior extension-injected `bis_skin_checked` hydration warning was not reproduced in clean Playwright. Development mode emitted a Next Image LCP advisory for the second resume image during full-page capture; it did not report an app error. Do not suppress diagnostics.
+
+Evidence: `audit-artifacts/paim-final-recovery-v2/` contains `home-desktop-1440.png`, `home-mobile-390.png`, `home-tablet-768.png`, `home-mobile-320.png`, and desktop/mobile captures for Projects, About, and Resume. Resume captures and private PDF renderings are Git ignored and must stay local. Owner visual approval and resume publication approval remain outstanding.
+
+---
+
 Date: 2026-12-11
 Scope: Visual refinement, asset integration verification, responsive layout, functionality, accessibility, security, and performance QA of `app/` against `assets-original/paim-desktop-v2.png`.
 

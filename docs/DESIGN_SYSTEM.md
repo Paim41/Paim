@@ -1,38 +1,31 @@
 # PAIM design system
 
-Status: active (refined 2026-12-11). Earlier Spatial Glass and PAIM OS specs are superseded. Primary reference: `assets-original/paim-desktop-v2.png`.
+Status: active, revised 2026-12-12. Prior Spatial Glass and single-page footer rules are superseded. Primary reference: `assets-original/paim-desktop-v2.png`.
 
-## Visual direction
+## Visual language
 
-Silver Clay × Colourful Bento. Pearl and silver atmospheric canvas (`#EFF0F7` to `#DFE2EE`), layered inline SVG sculptural waves that frame the suited human chibi mascot, rounded tactile clay surfaces with white rim highlights and soft cool-slate drop shadows, and asymmetric colourful Bento cards for featured projects.
+Silver Clay × Colourful Bento uses a pearl/silver atmospheric canvas, supplied sculptural hero background, white rim highlights, soft cool-slate shadows, tactile rounded surfaces, and pastel project cards. Preserve the chrome PAIM emblem and suited human chibi; Hermad's original chrome robot appears only on its own card.
 
-## Tokens
-
-| Role | Value |
+| Role | Colour |
 |---|---|
-| Pearl | `#F2F3FA` |
-| Soft silver | `#E5E7F1` |
-| Graphite ink | `#1E202B` |
-| Soft slate ink | `#5F6372` |
-| Resume blue | `#D2E2FC` (`#B6CCFC`–`#EEF3FF`) |
-| PaimLand lilac | `#EADCF6` (`#D1B7EE`–`#FCF1FB`) |
-| Homedroid sand | `#EBE1DC` (`#FAF5F2`–`#E2D5CE`) |
-| Hermad silver-lavender | `#DBDCF1` (`#F5F5FC`–`#CCCEE8`) |
-| Focus ring | `#2F3E78` (3px solid, 4px offset) |
+| Pearl / soft silver | `#F2F3FA` / `#E5E7F1` |
+| Graphite / slate ink | `#1E202B` / `#5F6372` |
+| Resume blue | `#D2E2FC` |
+| PaimLand lilac | `#EADCF6` |
+| Homedroid sand | `#EBE1DC` |
+| Hermad lavender silver | `#DBDCF1` |
+| Focus ring | `#2F3E78` |
 
-## Typography and controls
+## Typography
 
-- Zero-transfer system sans stack (`system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`) for crisp geometric rendering at 0 KB font transfer.
-- Tight heavy headings (`800` weight, `-0.045em` letter-spacing in hero and large cards) paired with readable body text and quiet private/footer metadata.
-- Clay pill buttons (`border-radius: 999px`) with minimum 44px touch targets, crisp inline SVG icons (globe, padlock, arrow, external square-arrow), subtle hover lift, and `prefers-reduced-motion: reduce` support.
-- Mobile menu (`MobileNav.tsx`) provides `aria-expanded`, `Escape` dismissal with focus restoration, outside-click dismissal, and automatic closing on anchor click.
+The zero-download stack is `"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif`. Segoe UI Variable gives readable body copy on Windows; system fallbacks avoid an external font request and layout shift. Display titles retain strong weight with tighter tracking; paragraphs use regular weight and 1.55 line height. Buttons and navigation use semibold emphasis.
 
-## Layout & responsive composition
+## Composition and interaction
 
-- **Desktop (`> 1120px`)**: Rounded pill header with chrome PAIM emblem + hairline divider + `Home`/`Projects`/`About` pills; two-column hero with left copy and right human chibi mascot emerging behind opaque pearl-silver SVG waves; 3-column asymmetric Bento grid (large Resume & PaimLand cards spanning 2 rows, stacked private Homedroid & Hermad HQ cards); unified bottom clay capsule combining `About PAIM` and the `PAIM` footer.
-- **Tablet (`<= 1120px` / `<= 860px`)**: Two-column Bento grid (Resume + PaimLand on row 1, Homedroid + Hermad HQ on row 2); bottom capsule stacks About above the footer.
-- **Mobile (`<= 700px` down to `320px`)**: Hamburger menu replaces desktop links; hero stacks copy naturally above the centered mascot + wave stage; Bento cards stack vertically (`Resume`, `PaimLand`, `Homedroid`, `Hermad HQ`) with clear text/illustration separation and natural vertical scrolling.
+- Shared sticky floating pill header with route-based active state; mobile menu supports click, Escape, outside click, and focus restoration.
+- Desktop Home has a two-column hero and a three-column asymmetric grid: large Resume and PaimLand cards, with Homedroid above Hermad HQ in the third column. Tablet uses two columns; mobile stacks four cards.
+- Resume, PaimLand, and Homedroid artwork sit within cards with independent dimensions, visible breathing room, and subtle shadows. PAIM and Hermad mascots remain grounded.
+- About lives only at `/about`. The shared footer is compact copyright only. The Resume viewer uses the same palette and header.
+- Buttons have visible focus and touch sizing; motion is disabled under `prefers-reduced-motion: reduce`.
 
-## Pending art
-
-PaimLand's illustration area renders a reserved clay pedestal + `Artwork pending` label. Homedroid renders a temporary neutral architectural clay house icon + `Icon pending` label. Resume uses CSS document relief. Replace placeholders only with owner-approved assets.
+The mobile composition is derived from the approved desktop design; no bespoke mobile mockup has been supplied.

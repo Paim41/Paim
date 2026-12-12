@@ -1,17 +1,19 @@
 # PAIM asset inventory
 
-Checked 2026-12-11 in `assets-original/`, `app/public/brand/`, and `assets-original/paim-desktop-v2.png`. Original masters remain untouched and Git ignored.
+Checked 2026-12-12. Masters are retained in Git-ignored `assets-original/`; listed served derivatives are local to `app/public/`.
 
-| Asset | Status | Use & Notes |
-|---|---|---|
-| `paim-brand-logo.png` (2172×724) | PRESENT | Original chrome PAIM emblem; served via `app/public/brand/paim-brand-logo.webp` (31,096 B) and `app/src/app/icon.png` (34,483 B) |
-| `paim-mascot.png` (1086×1448) | PRESENT | Approved black-suit human chibi hero mascot; served via `app/public/brand/paim-mascot.webp` (58,782 B) |
-| `paim-desktop-v2.png` (1586×992) | PRESENT | Primary desktop visual reference, not served as a page background |
-| `hermad-mascot-3d.png` | PRESENT | Original Hermad chrome robot; served via `app/public/brand/hermad-mascot-3d.webp` (13,830 B) exclusively inside the Hermad HQ card |
-| `hermad-app-icon.png`, `hermad-mascot-centered.png` | PRESENT | Original Hermad masters retained; `app/public/brand/hermad-app-icon.webp` (5,532 B) and `hermad-mascot-centered.webp` (16,768 B) kept unused by active page |
-| `Homedroid-Custom-Icon.png` | MISSING | Temporary neutral clay architectural house SVG + `Icon pending` label rendered on Homedroid card. Required: transparent PNG or WebP, 512×512, placed at `app/public/brand/homedroid-icon.webp` |
-| Approved PaimLand illustration | MISSING | Reserved translucent clay pedestal + `Artwork pending` label rendered on PaimLand card. Required: transparent PNG or WebP, ~700×700 (aspect ~1:1), depicting owner-approved PaimLand artwork, placed at `app/public/projects/paimland-art.webp` |
-| `paim-mobile-v1.png` | MISSING | Mobile layout derived from desktop V2 composition. Supply reference as `assets-original/paim-mobile-v1.png` if a bespoke mobile art direction is desired |
-| Verified resume file/content | MISSING | `/resume` remains a provisional Silver Clay placeholder page with no fabricated facts or PDF download. Supply owner-verified copy and/or PDF separately |
+| Master | State and served use |
+|---|---|
+| `paim-brand-logo.png` | PRESENT; original chrome emblem served as `brand/paim-brand-logo.webp` (31,096 B), and favicon. |
+| `paim-mascot.png` | PRESENT; original suited human chibi served as `brand/paim-mascot.webp` (58,782 B). |
+| `paim-hero-background.png` | PRESENT, 1916×821; served as 1600×686 `brand/paim-hero-background.webp` (24,058 B). |
+| `paim-hero-foreground.png` | PRESENT; master retained, intentionally unused because it caused a hard rectangular edge and mascot occlusion. |
+| `resume-clay.png` | PRESENT, 1254²; served as 700² `brand/resume-clay.webp` (35,026 B). |
+| `paimland-icon.png` | PRESENT, 720×734; original PNG served as `projects/paimland-icon.png` (115,508 B). It was already smaller than a lossless WebP conversion. |
+| `homedroid-icon.png` | PRESENT, 256²; served as lossless `brand/homedroid-icon.webp` (48,830 B). Replaces the neutral placeholder. |
+| `hermad-mascot-3d.png` | PRESENT; original Hermad robot served as `brand/hermad-mascot-3d.webp` (13,830 B) only on Hermad HQ. |
+| `fahim_resume.pdf` | PRESENT, verified two A4 pages, 524,442 B. Local copy plus `resume/page-1.webp` (160,104 B) and `resume/page-2.webp` (207,608 B) support the Resume route. All are Git ignored pending public-release approval. Contains personal contact information and third-party referee contacts; values are not reproduced here. |
+| `paim-desktop-v2.png` | PRESENT; approved desktop visual reference, not used as a page background. |
+| Mobile mockup | MISSING; responsive design derived from desktop. Optional owner input for bespoke mobile art direction. |
 
-The original Hermad robot is restricted to Hermad HQ branding. Temporary double-slash marks are not used as official PAIM branding. No missing project artwork was generated or fabricated.
+The earlier inventory entries describing missing PaimLand, Homedroid, and resume assets are superseded. The supplied PaimLand master is PNG, despite an earlier brief expecting WebP.

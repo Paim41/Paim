@@ -1,6 +1,7 @@
 # Separate audited source and unpublished master assets from PAIM OS history.
 /upstream/
 /assets-original/
+/app/public/resume/
 /audit-artifacts/
 /.playwright-mcp/
 

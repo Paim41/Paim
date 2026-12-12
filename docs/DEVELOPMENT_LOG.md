@@ -1,5 +1,13 @@
 # Development log
 
+## 2026-12-12 — PAIM Final Visual Recovery V2.0
+
+Status: LOCALLY IMPLEMENTED AND VERIFIED; owner visual acceptance and resume public-release approval pending. Superseded single-page navigation with four static routes and shared sticky header/footer. Moved About to `/about`; added dedicated `/projects` from a shared four-entry public-safe registry. Integrated original supplied hero environment, Resume, PaimLand, and Homedroid artwork; retained original PAIM and Hermad mascots. Tightened the hero mascot base transition after rendered review. Refined typography to a zero-download Segoe UI Variable/system stack and placed non-mascot artwork within card space.
+
+Verified supplied resume as two A4 pages; local `/resume` presents both page images plus Open/Download actions for the original PDF. PDF and derived images remain Git ignored because the document includes personal and third-party contact information. Code-only builds show a safe fallback until approved assets are supplied before building. Optional hero foreground master retained unused due visual defects; bespoke mobile mockup remains missing.
+
+Checks: **PASS** `npm run lint`; **PASS** `npx tsc --noEmit`; **PASS** `npm run build` with static `/`, `/projects`, `/about`, `/resume`. **PASS** clean Playwright route, responsive, sticky header, asset, mobile menu/navigation history, private card, and local PDF checks detailed in `PAIM_VISUAL_QA.md`. **BLOCKED** full and production-only `npm audit`: `ENOTFOUND registry.npmjs.org`. **NOT MEASURED** current Lighthouse and CLS. Local production Home sample: encoded JS 153,347 B, transfer 404,202 B, 27 requests, LCP 420 ms. No push, deploy, DNS, portfolio, Lovable, or upstream change.
+
 ## 2026-12-11 — Antigravity visual refinement & QA
 
 Status: COMPLETE for local visual refinement and QA, awaiting owner review before any deployment or further development. Inspected Codex checkpoint `a473f24` in headless Chrome across all six required viewports (`1440×900`, `1366×768`, `768×1024`, `390×844`, `360×800`, `320×640`) and `/resume`, compared directly against `assets-original/paim-desktop-v2.png`.
