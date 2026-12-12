@@ -92,6 +92,14 @@ img {
     inset 0 -3px 7px rgba(176, 181, 204, 0.35);
 }
 
+html {
+    scrollbar-gutter: stable;
+}
+
+html {
+    overflow-y: scroll;
+}
+
 .brand {
   display: flex;
   align-items: center;
