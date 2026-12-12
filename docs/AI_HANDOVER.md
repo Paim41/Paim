@@ -42,3 +42,7 @@ Owner visual acceptance and explicit resume public-release approval. No deployme
 ## Local preview
 
 From `app/`: `npm run dev -- --hostname 127.0.0.1` and open `http://127.0.0.1:3000`. For production-mode review: `npm run build`, then `npm run start -- --hostname 127.0.0.1`. Do not deploy from the code-only checkout without resolving the resume publication decision.
+
+## Phase 04 Credentials handover (2026-12-12)
+
+The existing PAIM app now has `/credentials` and approved-catalog detail routes, with Credentials in shared desktop/mobile navigation. The real public catalog contains zero entries, so the production page honestly renders its empty state. The six supplied clay illustrations are optimized and mapped from owner-reviewed kind/subtype fields. The local CertSync engine exports schema version 2; the website importer validates the handoff. See `docs/credentials/` for implementation, asset mapping, integration, QA, and the Phase 05 proposal. No certificates were published, and no push, deployment, DNS, or scheduler action was taken. The two Credentials V2 mockups were not present at the specified path, so reference comparison awaits those files. Preserve the existing owner edits in this handover and `docs/DEVELOPMENT_LOG.md` when making a local checkpoint.

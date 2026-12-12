@@ -36,6 +36,7 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+  cursor: pointer;
 }
 
 button {
@@ -1234,3 +1235,70 @@ html {
     transition: none;
   }
 }
+
+/* Credentials use the same PAIM shell, clay rims, and restrained pastel surfaces. */
+.credentials-page .interior-intro { margin-bottom: 24px; }
+.credential-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
+.credential-stat { min-height: 162px; display: grid; grid-template-columns: minmax(0, 1fr) 118px; align-items: center; gap: 8px; padding: 22px 20px 22px 26px; overflow: hidden; border: 1.5px solid rgba(255,255,255,.95); border-radius: 30px; box-shadow: 0 14px 26px -8px rgba(108,114,148,.2), inset 0 2px 4px #fff; }
+.credential-stat-blue { background: radial-gradient(circle at 90% 80%, #b7d0f6, #d9e7fa 53%, #f0f6ff); }
+.credential-stat-lilac { background: radial-gradient(circle at 90% 80%, #d3bdef, #eadcf6 54%, #f8f2fd); }
+.credential-stat-pearl { background: radial-gradient(circle at 90% 80%, #e5d9ce, #f1e9e2 54%, #fcf8f5); }
+.credential-stat h2 { margin: 0 0 8px; font-size: .95rem; font-weight: 650; color: #3b3e50; }
+.credential-stat p { margin: 0; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 750; line-height: 1.05; letter-spacing: -.04em; }
+.credential-stat img { width: 100%; height: auto; max-height: 122px; object-fit: contain; align-self: center; filter: drop-shadow(0 8px 7px rgba(80,81,114,.17)); }
+.credential-toolbar { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 3fr); gap: 16px; align-items: end; margin-bottom: 24px; }
+.credential-search label, .credential-filters label { display: flex; flex-direction: column; gap: 6px; color: #373b4e; font-size: .82rem; font-weight: 650; }
+.credential-search input, .credential-filters select { width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid #b7bdd1; border-radius: 15px; background: #f9fafe; color: var(--ink); font: inherit; font-size: .91rem; box-shadow: inset 0 1px 3px rgba(101,108,139,.08); }
+.credential-search input:focus-visible, .credential-filters select:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.credential-search input:disabled, .credential-filters select:disabled { opacity: .65; cursor: not-allowed; }
+.credential-filters { display: grid; grid-template-columns: repeat(5, minmax(112px, 1fr)); gap: 10px; align-items: end; }
+.credential-filters select { cursor: pointer; }
+.credential-reset { align-self: end; min-height: 44px; padding: 8px 16px; border: 1px solid #aeb5ca; border-radius: 14px; background: #f7f8fd; color: #252b42; font-weight: 650; }
+.credential-reset:hover { background: #e8ebf6; }
+.credential-results { margin: 0 2px 14px; color: #4c5064; font-size: .9rem; }
+.credentials-empty { min-height: 240px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 4vw, 48px); border: 1.5px solid rgba(255,255,255,.95); border-radius: 30px; background: linear-gradient(155deg, #fafbfe, #e9eaf4); box-shadow: 0 14px 26px -9px rgba(108,114,148,.18), inset 0 2px 4px #fff; }
+.credentials-empty h2 { margin: 0 0 6px; font-size: clamp(1.45rem, 2.6vw, 2rem); letter-spacing: -.035em; }
+.credentials-empty p { margin: 0 0 16px; color: #414559; }
+.credential-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.credential-card { min-height: 280px; display: grid; grid-template-columns: minmax(0, 1fr) 37%; gap: 5px; padding: 22px; overflow: hidden; border: 1.5px solid rgba(255,255,255,.94); border-radius: 30px; background: radial-gradient(circle at 85% 78%, #d5c4f0, #ebddfa 54%, #faf4ff); box-shadow: 0 14px 26px -8px rgba(108,114,148,.22), inset 0 2px 4px #fff; }
+.credential-card:nth-child(3n+2) { background: radial-gradient(circle at 85% 78%, #bcd0f2, #dbe7f9 54%, #f2f7ff); }
+.credential-card:nth-child(3n) { background: radial-gradient(circle at 85% 78%, #ead5ca, #f2e6de 54%, #fcf8f5); }
+.credential-card-badge { background: radial-gradient(circle at 85% 78%, #d1c5ef, #e7def7 54%, #f8f5ff); }
+.credential-card-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; position: relative; z-index: 1; }
+.credential-type { display: inline-block; color: #373e5a; font-size: .8rem; font-weight: 700; }
+.credential-card h2 { margin: 14px 0 9px; font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.15; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.credential-issuer, .credential-issued, .credential-category { margin: 0 0 7px; color: #30364d; font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere; }
+.credential-issued, .credential-category { color: #4b5065; }
+.credential-view { margin-top: auto; min-height: 43px; display: inline-flex; align-items: center; justify-content: center; white-space: normal; text-align: center; }
+.credential-card-art { width: 100%; height: auto; align-self: center; justify-self: center; object-fit: contain; filter: drop-shadow(0 12px 9px rgba(88,83,134,.17)); }
+.credential-back { display: inline-flex; width: fit-content; align-items: center; min-height: 44px; color: #2c365d; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.credential-detail-page main { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, .55fr); column-gap: 28px; align-content: start; }
+.credential-detail-page .credential-back, .credential-detail-intro { grid-column: 1 / -1; }
+.credential-detail-intro { margin: 12px 0 28px; }
+.credential-detail-intro h1 { max-width: 23ch; margin: 9px 0 8px; font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1.1; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.credential-detail-intro p { margin: 0; color: #41465a; }
+.credential-preview-section, .credential-facts { min-width: 0; padding: clamp(18px, 2.5vw, 30px); border: 1.5px solid rgba(255,255,255,.96); border-radius: 30px; background: linear-gradient(155deg, #fafbfe, #eaecf7); box-shadow: 0 15px 28px -8px rgba(108,114,148,.22), inset 0 2px 4px #fff; }
+.credential-preview-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.credential-preview-toolbar h2, .credential-facts h2 { margin: 0; font-size: 1.45rem; letter-spacing: -.03em; }
+.credential-preview-frame { min-height: 240px; display: grid; place-items: center; overflow: hidden; padding: 10px; border: 1px solid #d5d9e8; border-radius: 18px; background: #fff; }
+.credential-preview-frame img { display: block; width: 100%; height: auto; max-height: 760px; object-fit: contain; }
+.credential-preview-frame p { color: #40465c; }
+.credential-page-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: 16px; }
+.credential-page-controls button, .credential-dialog-top button { min-height: 44px; padding: 8px 16px; border: 1px solid #aeb5ca; border-radius: 13px; background: #fff; color: #252b42; font-weight: 650; }
+.credential-page-controls button:disabled { opacity: .48; cursor: not-allowed; }
+.credential-page-controls button:not(:disabled):hover, .credential-dialog-top button:hover { background: #e5e9f6; }
+.credential-facts dl { margin: 16px 0 22px; }
+.credential-facts dl div { padding: 10px 0; border-bottom: 1px solid #d4d8e7; }
+.credential-facts dt { color: #555a6f; font-size: .82rem; font-weight: 650; }
+.credential-facts dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.credential-verify { display: inline-flex; min-height: 44px; align-items: center; }
+.credential-preview-dialog { width: min(96vw, 1120px); max-height: 96vh; padding: 0; border: 0; border-radius: 22px; background: #fff; color: var(--ink); box-shadow: 0 25px 70px rgba(18,24,54,.38); }
+.credential-preview-dialog::backdrop { background: rgba(20,24,42,.72); }
+.credential-dialog-content { padding: 16px; overflow: auto; max-height: 96vh; }
+.credential-dialog-top { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 0 0 10px; background: #fff; font-weight: 650; }
+.credential-dialog-content > img { display: block; width: auto; height: auto; max-width: 100%; max-height: 80vh; margin: 0 auto; object-fit: contain; }
+@media (min-width: 701px) and (max-width: 900px) { .topbar { padding-inline: 16px; } .brand { width: 158px; } .desktop-nav { gap: 4px; } .desktop-nav a { min-width: 92px; padding-inline: 10px; font-size: .92rem; } }
+@media (max-width: 1200px) { .credential-toolbar { grid-template-columns: 1fr; } .credential-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .credential-stats { grid-template-columns: 1fr; } .credential-stat { min-height: 132px; grid-template-columns: minmax(0, 1fr) 108px; } .credential-detail-page main { display: block; } .credential-preview-section { margin-bottom: 18px; } }
+@media (max-width: 700px) { .credential-stats { gap: 12px; margin-bottom: 20px; } .credential-stat { border-radius: 25px; padding: 18px 20px; } .credential-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .credential-grid { grid-template-columns: 1fr; } .credential-card { min-height: 250px; } .credential-toolbar { gap: 12px; } .credential-detail-intro { margin-bottom: 20px; } }
+@media (max-width: 360px) { .credential-filters { grid-template-columns: 1fr; } .credential-card { grid-template-columns: minmax(0, 1fr) 30%; padding: 17px; } .credential-card h2 { font-size: 1.32rem; } .credential-card-art { width: 110%; } .credential-stat { grid-template-columns: minmax(0, 1fr) 92px; } }

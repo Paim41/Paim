@@ -9,3 +9,7 @@ Original masters stay Git ignored in root `assets-original/`. Optimized public b
 Private projects expose only approved names, artwork, and generic access labels. Their cards have no links. The verified PaimLand URL is the only external project destination. No private domains, infrastructure addresses, or credentials belong in HTML, bundles, metadata, or fallbacks.
 
 CSS provides the sculptural background, Bento grid, responsive layout, sticky header, and motion preference handling. No WebGL, 3D runtime, PDF rendering framework, or new state library is used.
+
+## Phase 04 Credentials integration
+
+The site now also owns `/credentials` and catalog-backed `/credentials/[id]` routes. `app/src/lib/credentials/` validates the version 2 approved catalog and computes public statistics, filters, and artwork selection. `app/src/data/credentials/catalog.json` and `app/public/credentials/previews/` are the only publication handoff targets. The real catalog is empty. `scripts/import-credentials.mjs` validates local CertSync exports before copying the public subset. A development-only synthetic fixture can be selected outside production; no backend or separate website was added. See `docs/credentials/` for the exact contract and QA.

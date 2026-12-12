@@ -18,3 +18,7 @@ Checked 2026-12-12. Masters are retained in Git-ignored `assets-original/`; list
 | Mobile mockup | MISSING; responsive design derived from desktop. Optional owner input for bespoke mobile art direction. |
 
 The earlier inventory entries describing missing PaimLand, Homedroid, and resume assets are superseded. The supplied PaimLand master is PNG, despite an earlier brief expecting WebP.
+
+## Credentials addition
+
+Six approved clay illustration masters are present under ignored `assets-original/credentials/`; their optimized transparent WebP derivatives, sizes, and semantic mapping are listed in `docs/credentials/02_ASSET_INVENTORY.md`. The two V2 Credentials reference mockups are still missing from that folder. No certificate previews are in the public Credentials assets.
