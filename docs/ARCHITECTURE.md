@@ -13,3 +13,5 @@ CSS provides the sculptural background, Bento grid, responsive layout, sticky he
 ## Phase 04 Credentials integration
 
 The site now also owns `/credentials` and catalog-backed `/credentials/[id]` routes. `app/src/lib/credentials/` validates the version 2 approved catalog and computes public statistics, filters, and artwork selection. `app/src/data/credentials/catalog.json` and `app/public/credentials/previews/` are the only publication handoff targets. The real catalog is empty. `scripts/import-credentials.mjs` validates local CertSync exports before copying the public subset. A development-only synthetic fixture can be selected outside production; no backend or separate website was added. See `docs/credentials/` for the exact contract and QA.
+
+Phase 05 extends only the handoff: the importer owns `addedAt` and skips identical validated packages. CertSync owns private batch review, lock, local logs, and disabled Windows scheduling. No website data fetch, backend, or remote synchronization was added.

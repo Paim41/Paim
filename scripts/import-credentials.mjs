@@ -1,4 +1,4 @@
-import { readFile, realpath, stat, mkdir, copyFile, writeFile, rename, rm } from "node:fs/promises";
+import { readFile, realpath, stat, mkdir, copyFile, writeFile, rename, rm, readdir } from "node:fs/promises";
 import { join, resolve, relative, dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -40,6 +40,7 @@ try {
   const previewFiles = new Set();
   for (const item of catalog.certificates) {
     if (!item || typeof item !== "object" || Array.isArray(item) || Object.keys(item).some((key) => !keys.has(key))) throw new Error("Invalid public fields");
+    if (item.addedAt !== undefined) throw new Error("Addition date is assigned by the website importer");
     if (typeof item.id !== "string" || !/^[0-9a-f]{16}$/.test(item.id) || ids.has(item.id)) throw new Error("Invalid or duplicate credential ID");
     ids.add(item.id);
     if (typeof item.title !== "string" || !item.title.trim() || item.title.length > 180 || typeof item.issuer !== "string" || !item.issuer.trim() || item.issuer.length > 180) throw new Error("Title and issuer required");
@@ -63,8 +64,25 @@ try {
       previewFiles.add(path);
     }
   }
-  console.log(JSON.stringify({ credentials: ids.size, previews: previewFiles.size, dryRun }));
+  let previous = null;
+  try { previous = JSON.parse(await readFile(catalogTarget, "utf8")); } catch (error) { if (error.code !== "ENOENT") throw error; }
+  const previousById = new Map((previous?.certificates ?? []).map((item) => [item.id, item]));
+  const today = new Date().toISOString().slice(0, 10);
+  for (const item of catalog.certificates) item.addedAt = previousById.get(item.id)?.addedAt ?? today;
+  let changed = JSON.stringify(catalog) !== JSON.stringify(previous);
+  let existing = [];
+  try { existing = (await readdir(previewTarget, { recursive: true, withFileTypes: true })).filter((item) => item.isFile()); } catch (error) { if (error.code !== "ENOENT") throw error; }
+  if (existing.length !== previewFiles.size) changed = true;
+  if (!changed) for (const path of previewFiles) {
+    try {
+      const parts = path.split("/").slice(1);
+      const [incoming, current] = await Promise.all([readFile(join(sourceReal, ...path.split("/"))), readFile(join(previewTarget, ...parts))]);
+      if (!incoming.equals(current)) { changed = true; break; }
+    } catch { changed = true; break; }
+  }
+  console.log(JSON.stringify({ credentials: ids.size, previews: previewFiles.size, dryRun, changed }));
   if (dryRun) process.exit(0);
+  if (!changed) process.exit(0);
 
   await mkdir(dirname(catalogTarget), { recursive: true });
   await mkdir(dirname(previewTarget), { recursive: true });

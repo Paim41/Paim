@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Credential } from "@/lib/credentials/catalog";
-import { filterCredentials, illustrationFor } from "@/lib/credentials/catalog";
+import { credentialTypeLabel, filterCredentials, illustrationFor } from "@/lib/credentials/catalog";
 
 type SortKey = "added" | "newest" | "oldest" | "title";
 
@@ -42,7 +42,7 @@ export function CredentialGallery({ credentials }: { credentials: Credential[] }
     {!credentials.length ? <div className="credentials-empty"><h2>No credentials published yet.</h2><p>Check back as new credentials are added.</p></div> :
       !filtered.length ? <div className="credentials-empty"><h2>No matching credentials found.</h2><p>Try adjusting your search or filters.</p><button className="credential-reset" type="button" onClick={reset}>Reset filters</button></div> :
       <><p className="credential-results" aria-live="polite">{filtered.length} {filtered.length === 1 ? "credential" : "credentials"}</p><div className="credential-grid">{filtered.map((item) => <article key={item.id} className={`credential-card ${item.credentialKind === "badge" ? "credential-card-badge" : ""}`}>
-        <div className="credential-card-copy"><span className="credential-type">{item.credentialKind === "badge" ? "Digital badge" : item.credentialSubtype ? "Professional certificate" : "Certificate"}</span><h2>{item.title}</h2><p className="credential-issuer">{item.issuer}{item.platform && item.platform !== item.issuer ? <span> · {item.platform}</span> : null}</p>{item.issuedOn && <p className="credential-issued">Issued {dateLabel(item.issuedOn)}</p>}{item.category && <p className="credential-category">{item.category}</p>}<Link className="light-button credential-view" href={`/credentials/${item.id}`}>View credential</Link></div>
+        <div className="credential-card-copy"><span className="credential-type">{credentialTypeLabel(item)}</span><h2>{item.title}</h2><p className="credential-issuer">{item.issuer}{item.platform && item.platform !== item.issuer ? <span> · {item.platform}</span> : null}</p>{item.issuedOn && <p className="credential-issued">Issued {dateLabel(item.issuedOn)}</p>}{item.category && <p className="credential-category">{item.category}</p>}<Link className="light-button credential-view" href={`/credentials/${item.id}`}>View credential</Link></div>
         <Image className="credential-card-art" src={illustrationFor(item)} alt="" width={item.credentialKind === "badge" ? 400 : 480} height={item.credentialKind === "badge" ? 400 : 360} loading="lazy"/>
       </article>)}</div></>}
   </section>;

@@ -83,6 +83,13 @@ export function illustrationFor(item: Credential): string {
   return "/credentials/art/credential-certificate-card-clay.webp";
 }
 
+export function credentialTypeLabel(item: Credential): string {
+  if (item.credentialKind === "badge") return "Digital badge";
+  if (item.credentialSubtype === "specialization") return "Specialization certificate";
+  if (item.credentialSubtype === "professional") return "Professional certificate";
+  return "Certificate";
+}
+
 export function statistics(items: Credential[]) {
   const platforms = new Set(items.map((item) => item.platform?.trim().toLocaleLowerCase("en") || "").filter(Boolean));
   const additions = items.map((item) => item.addedAt).filter((value): value is string => typeof value === "string" && dateText(value)).sort().reverse();

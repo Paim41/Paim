@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { validateCatalog, statistics, filterCredentials, illustrationFor, readablePreviews } from "../app/src/lib/credentials/catalog.ts";
+import { validateCatalog, statistics, filterCredentials, illustrationFor, credentialTypeLabel, readablePreviews } from "../app/src/lib/credentials/catalog.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const idA = "a".repeat(16), idB = "b".repeat(16), idC = "c".repeat(16);
@@ -48,6 +48,7 @@ test("artwork follows reviewed semantic type, not file extension", () => {
   assert.match(illustrationFor(data[0]), /credential-certificate-card-clay\.webp$/);
   assert.match(illustrationFor(data[1]), /credential-certificate-card-clay-alt\.webp$/);
   assert.match(illustrationFor(data[2]), /credential-badge-clay\.webp$/);
+  assert.equal(credentialTypeLabel({ ...data[1], credentialSubtype: "specialization" }), "Specialization certificate");
   assert.equal(readablePreviews(data[1]).length, 2);
 });
 
@@ -66,7 +67,7 @@ test("import dry run accepts fictional fixtures and rejects unsafe variants", ()
   assert.ok(resolve(temp).startsWith(resolve(tmpdir())));
   const script = join(root, "scripts", "import-credentials.mjs");
   const art = join(root, "app", "public", "credentials", "art", "credential-certificate-card-clay.webp");
-  const catalog = { schemaVersion: 2, certificates: clone(data) };
+  const catalog = { schemaVersion: 2, certificates: clone(data).map(({ addedAt, ...item }) => item) };
   const catalogPath = join(temp, "catalog.json");
   const run = () => spawnSync(process.execPath, [script, "--from", temp, "--dry-run"], { encoding: "utf8" });
   try {
