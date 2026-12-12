@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-12 — GitHub card lite addition
+
+Added a reusable full-width Silver Clay GitHub card below the shared project grid on Home and Projects, using an optimized transparent lossless derivative of the supplied master. **PASS** `npm run lint`, `npx tsc --noEmit`, `npm run build`; **PASS** focused browser check at 1440, 390, and 320px on both routes for placement, loaded image, link attributes, and overflow. Comprehensive accessibility, performance, dependency security, resume publication, and Git history audits deferred per owner request. No push, deployment, or DNS change.
+
 ## 2026-12-12 — PAIM Final Visual Recovery V2.0
 
 Status: LOCALLY IMPLEMENTED AND VERIFIED; owner visual acceptance and resume public-release approval pending. Superseded single-page navigation with four static routes and shared sticky header/footer. Moved About to `/about`; added dedicated `/projects` from a shared four-entry public-safe registry. Integrated original supplied hero environment, Resume, PaimLand, and Homedroid artwork; retained original PAIM and Hermad mascots. Tightened the hero mascot base transition after rendered review. Refined typography to a zero-download Segoe UI Variable/system stack and placed non-mascot artwork within card space.

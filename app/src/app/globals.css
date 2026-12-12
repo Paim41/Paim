@@ -354,6 +354,52 @@ img {
   gap: 16px;
 }
 
+.github-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 208px;
+  margin-top: 20px;
+  padding: 22px clamp(24px, 3vw, 42px);
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  border-radius: 32px;
+  background: radial-gradient(circle at 82% 78%, #d6d9ea 0%, #eceef7 48%, #f8f8fc 100%);
+  box-shadow: 0 14px 26px -8px rgba(108, 114, 148, 0.22), inset 0 2px 5px #fff;
+}
+
+.github-card-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.github-card h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: clamp(1.7rem, 2.5vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.github-card p {
+  margin: 0 0 20px;
+  color: #35384b;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.github-card-art {
+  flex: none;
+  width: clamp(150px, 17vw, 205px);
+  height: auto;
+  margin: -20px 2% -18px 0;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 12px rgba(75, 81, 112, 0.2));
+}
+
 .project-card {
   position: relative;
   overflow: hidden;
@@ -737,6 +783,23 @@ img {
 
 /* Mobile */
 @media (max-width: 700px) {
+  .github-card {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    min-height: 0;
+    padding: 22px;
+    gap: 12px;
+  }
+
+  .github-card-art {
+    align-self: center;
+    width: 128px;
+    margin: -4px 0 0;
+  }
+
+  .github-card h3 { font-size: 1.7rem; }
+  .github-card p { font-size: 0.92rem; }
+
   .interior-main { padding-top: 24px; }
   .interior-intro { padding: 0 4px; margin-bottom: 20px; }
   .interior-intro h1, .about-copy h1 { font-size: clamp(2.35rem, 9vw, 3.1rem); }

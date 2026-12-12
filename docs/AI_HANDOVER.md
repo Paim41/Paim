@@ -1,5 +1,15 @@
 # PAIM AI handover
 
+## 2026-12-12 — GitHub card lite addition
+
+Added one reusable full-width GitHub card directly below the existing project grid on Home and Projects. It uses the supplied `assets-original/github-clay.png` master (preserved) through a 640×585 transparent lossless WebP runtime derivative (`app/public/brand/github-clay.webp`, 187,866 B). The card follows the existing Silver Clay typography, button, surface, and responsive styling. CTA: `https://github.com/Paim41?tab=repositories` in a new tab with `noopener noreferrer`.
+
+PASS: `npm run lint`, `npx tsc --noEmit`, and `npm run build` (all four routes generated). Focused Playwright checks on Home and Projects at 1440, 390, and 320px confirmed one card below each grid, loaded artwork, exact destination/security attributes, and no horizontal overflow. Desktop and mobile captures were visually inspected under Git-ignored `audit-artifacts/github-lite/`.
+
+Deferred to the next QA stage as requested: comprehensive accessibility, performance, dependency security, resume publication, and Git history audits. Existing resume publication and owner visual-approval gates remain. No push, deployment, or DNS change.
+
+---
+
 Prepared 2026-12-12 after Final Visual Recovery V2.0. The prior single-page implementation and Antigravity handover are superseded; historical detail remains in Git history and `docs/DEVELOPMENT_LOG.md`.
 
 ## Implemented locally
