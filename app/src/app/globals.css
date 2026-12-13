@@ -634,7 +634,7 @@ html {
   font-size: 1.12rem;
   line-height: 1.6;
 }
-.projects-page .project-grid { grid-template-rows: 200px 200px; }
+.projects-page .project-grid { grid-template-rows: repeat(2, minmax(200px, auto)); }
 .projects-page .project-card { border-radius: 34px; }
 .projects-page .home-art { width: 140px; }
 .projects-page .hermad-art { width: 165px; }
@@ -747,9 +747,10 @@ html {
   }
 
 
-  .project-grid {
+  .project-grid,
+  .projects-page .project-grid {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 310px 168px;
+    grid-template-rows: minmax(310px, auto) minmax(168px, auto);
   }
 
   .resume-card,
