@@ -1,0 +1,35 @@
+
+.mascot {
+  display: grid;
+  justify-items: center;
+  justify-self: center;
+  width: min(100%, clamp(164px, 25vw, 304px));
+  padding: 0;
+  border: 0;
+  border-radius: 40%;
+  background: transparent;
+}
+.float { display: block; width: 100%; z-index: 1; }
+.expression { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.shadow { width: 57%; height: 12px; margin-top: -14px; border-radius: 50%; background: radial-gradient(ellipse, #66617b54, transparent 72%); }
+.loader { display: grid; min-height: clamp(270px, 58vh, 560px); place-content: center; text-align: center; }
+.loader section { display: grid; justify-items: center; gap: 10px; }
+.loader img { width: clamp(102px, 14vw, 144px); height: auto; }
+.loader p { margin: 0; font-weight: 600; color: var(--muted); }
+.dots { display: flex; gap: 7px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: #a888cb; }
+.dots i:nth-child(2) { background: #749dc8; }
+.dots i:nth-child(3) { background: #c38da6; }
+@keyframes buoyancy { 50% { transform: translateY(-7px) rotate(2deg); } }
+@keyframes shadow-breath { 50% { transform: scaleX(.89); opacity: .63; } }
+@keyframes expression-in { from { opacity: .68; } }
+@keyframes dot-pulse { 50% { opacity: .38; } }
+@media (prefers-reduced-motion: no-preference) {
+  :global(body:not(:has(#paim-motion-off:checked))) .float { animation: buoyancy 5s ease-in-out infinite; }
+  :global(body:not(:has(#paim-motion-off:checked))) .shadow { animation: shadow-breath 5s ease-in-out infinite; }
+  :global(body:not(:has(#paim-motion-off:checked))) .expression { animation: expression-in var(--motion-fast) ease; }
+  :global(body:not(:has(#paim-motion-off:checked))) .dots i { animation: dot-pulse 1.2s ease-in-out infinite; }
+  .dots i:nth-child(2) { animation-delay: .18s; }
+  .dots i:nth-child(3) { animation-delay: .36s; }
+}
+@media (max-width: 700px) { .mascot { width: min(100%, clamp(145px, 46vw, 184px)); } }
